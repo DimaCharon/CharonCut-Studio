@@ -5,7 +5,7 @@ import urllib.request, urllib.error, urllib.parse, webbrowser
 BASE = pathlib.Path(__file__).resolve().parent
 HOST = '127.0.0.1:8765'
 ORIGIN = 'http://' + HOST
-STATIC = {'/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js'}
+STATIC = {'/app.js?v=2':'app.js','/reader.js':'reader.js','/':'index.html','/index.html':'index.html','/style.css':'style.css','/app.js':'app.js'}
 def canonical(url):
     u = urllib.parse.urlsplit(url)
     if u.scheme != 'https' or u.hostname not in ('youtube.com','www.youtube.com','m.youtube.com','youtu.be','music.youtube.com'):
@@ -63,7 +63,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
                 with f.open('rb') as src:
                     shutil.copyfileobj(src,self.wfile)
         except urllib.error.HTTPError as e:
-            self.send(e.code,b'{}')
+            self.send(e.code,e.read() or b'{}')
         except ValueError:
             self.send_error(400)
         except (BrokenPipeError,ConnectionResetError):
