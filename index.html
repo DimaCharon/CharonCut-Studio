@@ -1,7 +1,7 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.mistral.ai https: blob:; media-src 'self' blob:; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>CharonCut — Студия клипов</title><link rel="stylesheet" href="style.css">
-<header><nav><strong><svg width="35" height="32" viewBox="0 0 36 32"><path fill="white" d="M1 27L13 5H23L11 27ZM15 27L27 5H36L24 27Z"/></svg>CharonCut</strong><button id="studio" class="active" data-i="cut">Студия</button><button id="historyBtn" data-i="folder">Проекты</button><button id="settings" data-i="tune">Mistral AI <b id="led"></b></button></nav></header>
+<header><nav><strong><svg width="35" height="32" viewBox="0 0 36 32"><path fill="white" d="M1 27L13 5H23L11 27ZM15 27L27 5H36L24 27Z"/></svg>CharonCut</strong><button id="studio" class="active" data-i="cut">Студия</button><button id="historyBtn" data-i="folder">Проекты</button><button id="settings" data-i="tune">Mistral AI <b id="led"></b></button></nav></header><style>#url{flex:1;background:none;border:0;outline:0;resize:none;overflow:hidden;white-space:nowrap;line-height:20px;padding:8px;font-size:14px}#busy progress{display:block;margin-bottom:12px}</style>
 <main>
 <section id="home"><button id="again" class="back" hidden>← Вернуться к клипам</button>
 <div class="hero">
@@ -16,7 +16,7 @@
 <div class="intro"><small data-i="stars">ИИ-НАРЕЗКА</small><h1>Что нарежем сегодня?</h1>
 <p>Превратите длинное видео в короткие клипы для Shorts, Reels и TikTok.</p>
 <div class="source"><button id="link" data-i="link" class="active">По ссылке</button><button id="local" data-i="upload">Загрузить файл</button></div>
-<div class="bar"><span data-i="play"></span><input id="url" aria-label="Ссылка на видео" placeholder="Вставьте ссылку на YouTube или видео"><button id="pick" hidden>Выбрать видео</button><input id="file" type="file" accept="video/*" hidden><button class="white" id="go" data-i="cut">Нарезать</button></div>
+<div class="bar"><span data-i="play"></span><textarea rows="1" autocomplete="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore id="url" aria-label="Ссылка на видео" placeholder="Вставьте ссылку на YouTube или видео"></textarea><button id="pick" hidden>Выбрать видео</button><input id="file" type="file" accept="video/*" hidden><button class="white" id="go" data-i="cut">Нарезать</button></div>
 <div id="hint">YouTube через локальный модуль · MP4, MOV, WebM</div></div></div>
 <div class="heading"><h2 data-i="tune">Настройки нарезки</h2><button id="reset" data-i="reset">Сбросить</button></div>
 <div class="panel">
@@ -31,7 +31,7 @@
 <section id="results" hidden><button class="back" data-i="back">В студию</button><h1 id="summary"></h1><p id="details"></p><div id="cards"></div></section>
 <section id="projects" hidden><button class="back" data-i="back">В студию</button><h1>Проекты</h1><p>Разметка хранится в этом браузере. Для повторного монтажа выберите исходное видео.</p><div id="saved"></div></section>
 <footer>CharonCut <span>Локальный видеоредактор</span><button id="help" data-i="info">Как это работает</button></footer></main>
-<dialog id="prefs"><button class="close">×</button><h2>Mistral AI</h2><p>Для поиска моментов отправим в Mistral звук и расшифровку. Запросы могут быть платными. Ключ действует в памяти страницы до обновления.</p><input type="password" id="key" placeholder="API-ключ Mistral" autocomplete="off"><p><a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener">Получить ключ ↗</a></p><button id="apply" class="white">Применить</button> <button id="offline">Без ИИ</button></dialog>
+<dialog id="prefs"><button class="close">×</button><h2>Mistral AI</h2><p>Для поиска моментов отправим в Mistral звук и расшифровку. Запросы могут быть платными. Ключ действует в памяти страницы до обновления.</p><input type="password" id="key" placeholder="API-ключ Mistral" autocomplete="new-password" data-1p-ignore data-lpignore="true"><p><a href="https://console.mistral.ai/api-keys/" target="_blank" rel="noopener">Получить ключ ↗</a></p><button id="apply" class="white">Применить</button> <button id="offline">Без ИИ</button></dialog>
 <dialog id="guide"><button class="close">×</button><h2>Как создать клипы</h2><p>Загрузите своё видео или вставьте прямую ссылку с разрешённым доступом CORS. Для YouTube запустите local.py из архива и откройте студию по адресу <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a>. Импортируйте только разрешённые материалы.</p><p>С ключом Mistral студия распознаёт речь и ищет интересные фразы. Без ключа видео делится по времени, титры можно добавить вручную. Число клипов ограничено длиной видео.</p><p>Откройте клип, измените границы и оформление. При экспорте оставьте вкладку активной до конца воспроизведения.</p></dialog>
 <dialog id="busy"><h2 id="stage"></h2><progress></progress><button id="cancel">Отмена</button></dialog>
 <dialog id="editor"><button class="close">×</button><h2>Монтаж клипа</h2><div class="edit"><div><canvas id="screen"></canvas><input type="range" id="seek" step=".01"><button id="play" data-i="play">Просмотр</button><output id="clock"></output></div>
@@ -42,4 +42,4 @@
 <details><summary>Субтитры и цвет</summary><select id="styleSub"></select><input id="color" type="color"><textarea id="words" rows="5"></textarea><small>Начало | конец | текст (секунды исходника)</small></details>
 <details><summary>Баннер и стикер</summary><input id="banner" type="file" accept="image/*,video/*"><label>Позиция<input type="range" id="pos"></label><label>Ширина<input type="range" min="10" id="size"></label><button id="remove">Убрать баннер</button></details>
 <button id="export" class="white" data-i="download">Скачать клип</button><span id="status"></span></div></div></dialog>
-<div role="alert" id="toast" hidden></div><script src="app.js"></script></html>
+<div role="alert" id="toast" hidden></div><script src="reader.js"></script><script src="app.js?v=2"></script></html>
